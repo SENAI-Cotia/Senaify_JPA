@@ -12,11 +12,11 @@ import java.util.List;
 public interface MusicaRepository extends JpaRepository<Musica, Long> {
 
     // Buscar músicas por gênero musical
-    List<Musica> findByGeneroIgual(String genero);
+    List<Musica> findByGeneroEquals(String genero);
 
     // Buscar músicas com duração maior que o valor informado (em segundos)
-    @Query("SELECT m FROM Musica m WHERE m.duracao_segundos > :duracao")
-    List<Musica> buscarMusicasLongas(@Param("duracao") Integer duracaoMinima);
+    @Query("SELECT m FROM Musica m WHERE m.duracaoSegundos > :duracao")
+    List<Musica> buscarMusicasLongas(@Param("duracao") Integer duracaoSegundos);
 
     // Buscar músicas de um artista ordenadas por título em ordem ascendente
     List<Musica> findByArtistaIdOrderByTituloAsc(Long artistaId);
