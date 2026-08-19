@@ -3,20 +3,21 @@ spring:
     name: senaify
 
   datasource:
-    url: jdbc:mysql://localhost:3306/senaify_db
+    url: jdbc:mysql://localhost:3306/senaify_db?createDatabaseIfNotExist=true
     username: root
     password: root
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
+    defer-datasource-initialization: true
     hibernate:
-      ddl-auto: update
+      ddl-auto: create-drop
     show-sql: true
     properties:
       hibernate:
         format_sql: true
         dialect: org.hibernate.dialect.MySQLDialect
-    defer-datasource-initialization: true
+
 
   sql:
     init:
