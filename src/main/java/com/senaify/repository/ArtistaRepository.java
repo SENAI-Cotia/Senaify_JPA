@@ -12,10 +12,11 @@ import java.util.List;
 public interface ArtistaRepository extends JpaRepository<Artista, Long> {
 
     // Buscar artistas cujo nome contenha o texto informado
-    List<Artista> findByNomeContem(String nome);
+    @Query("SELECT a FROM Artista a WHERE a.nome LIKE %:nome%")
+    List<Artista> findByNomeContem(@Param("nome") String nome);
 
     // Buscar artistas por nacionalidade
-    @Query("SELECT a FROM Artist a WHERE a.nacionalidade = :nacionalidade")
+    @Query("SELECT a FROM Artista a WHERE a.nacionalidade = :nacionalidade")
     List<Artista> buscarPorNacionalidade(@Param("nacionalidade") String nacionalidade);
 
     // Buscar artistas que possuem biografia preenchida
@@ -25,6 +26,6 @@ public interface ArtistaRepository extends JpaRepository<Artista, Long> {
     @Query("SELECT a FROM Artista a WHERE a.nome LIKE %:nome%")
     List<Artista> buscarPorNomeParecido(@Param("nome") String nome);
 
-    // Buscar artistas por país de origem
-    List<Artista> findByPais(String pais);
+    // Buscar artistas por nacionalidade (país de origem)
+    List<Artista> findByNacionalidade(String nacionalidade);
 }
