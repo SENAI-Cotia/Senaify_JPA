@@ -29,6 +29,8 @@ public class Artista {
     @Column(name = "foto_url")
     private String fotoUrl;
 
+    @Column()
+    private String pais;
     @OneToMany(mappedBy = "artista", cascade = CascadeType.ALL)
     private List<Musica> musicas;
 }
